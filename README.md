@@ -1,41 +1,29 @@
 # CodeLap Stopwatch
 
-A lightweight stopwatch for coding sessions, interview practice, and timed exercises, right in your VS Code status bar.
+Stay focused on your code, not the clock. CodeLap is a simple, lightweight stopwatch that lives right in your VS Code status bar, so you can measure your time without switching apps.
 
-## Usage
+## Make every coding session count
 
-Look for the elapsed time, **Play / Pause / Resume**, and **Reset** controls at the bottom-right of VS Code. Clicking the elapsed time also toggles play/pause.
+- **Interview practice:** time your DSA problems, machine-coding rounds, and mock interviews.
+- **Focused coding:** track uninterrupted time spent working on a feature or fixing a bug.
+- **Timed challenges:** measure how long it takes to solve a problem or complete an exercise.
+- **Study sessions:** see how much time you spend learning, reviewing, or practicing.
 
-- Play starts counting; Pause freezes the current time; Resume continues counting.
-- Reset stops the timer and returns to `00:00:00`.
-- If a control is hidden, right-click the status bar and enable it.
+## Quick controls
 
-The Command Palette offers Stopwatch: Start / Resume, Stopwatch: Pause, Stopwatch: Start / Pause, and Stopwatch: Reset.
+Find the analog clock and elapsed time in the status bar.
 
-Completely offline: no accounts, telemetry, network requests, or runtime dependencies. Time is session-local to each VS Code window. Closing or reloading the window resets it.
+- **▶ Play / Resume:** start or continue the stopwatch.
+- **Ⅱ Pause:** pause without losing your elapsed time.
+- **↻ Reset:** stop and return to zero.
 
-## Install
+Click the timer itself to play or pause. Hover over each icon to see its action. All controls are also available from the Command Palette under **Stopwatch**.
 
-Search for **CodeLap Stopwatch** in the VS Code Extensions view, or install by ID:
+## Lightweight by design
 
-```sh
-code --install-extension flintbits.vscode-stopwatch
-```
+- Compact, theme-aware icons that stay the same size when you play or pause.
+- No accounts, network requests, or telemetry.
+- Accurate elapsed time, including across brief editor slowdowns.
+- Each VS Code window has its own stopwatch. Reloading or closing the window clears the timer.
 
-Requires desktop VS Code 1.85 or newer.
-
-## Develop locally
-
-Clone this repository, open the folder in VS Code, and press **F5** to launch an Extension Development Host.
-
-```sh
-npm test
-npm run package
-```
-
-Tests use a fake monotonic clock and a mocked VS Code API. The timer uses elapsed clock time, not interval ticks. Packaging downloads the official VS Code extension packager if necessary.
-
-## Release notes
-
-- 0.1.1: Separate, labeled play/pause and reset controls; CodeLap branding.
-- 0.1.0: Initial stopwatch, play/pause and reset commands.
+Just open VS Code and start timing. No setup needed.
