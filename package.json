@@ -1,8 +1,8 @@
 {
   "name": "vscode-stopwatch",
   "displayName": "CodeLap Stopwatch",
-  "description": "A small, offline stopwatch in the VS Code status bar.",
-  "version": "0.1.1",
+  "description": "Track coding sessions, interview practice and time-boxed tasks directly in the VS Code status bar.",
+  "version": "0.1.2",
   "publisher": "flintbits",
   "engines": {
     "vscode": "^1.85.0"
