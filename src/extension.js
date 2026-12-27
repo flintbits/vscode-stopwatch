@@ -4,10 +4,11 @@ const { Stopwatch, formatElapsed } = require('./stopwatch');
 
 function activateWithApi(vscode, context, stopwatch = new Stopwatch(), timers = globalThis) {
   const { window, commands, StatusBarAlignment } = vscode;
-  // Keep the display and two independent controls adjacent, in that order.
-  const display = window.createStatusBarItem('stopwatch.timer', StatusBarAlignment.Right, 102);
-  const toggle = window.createStatusBarItem('stopwatch.actionToggle', StatusBarAlignment.Right, 101);
-  const reset = window.createStatusBarItem('stopwatch.actionReset', StatusBarAlignment.Right, 100);
+  // Reserve a narrow priority range to keep the three items together.
+  // Integer priorities in between previously let other extensions split the controls.
+  const display = window.createStatusBarItem('stopwatch.timer', StatusBarAlignment.Right, 102.003);
+  const toggle = window.createStatusBarItem('stopwatch.actionToggle', StatusBarAlignment.Right, 102.002);
+  const reset = window.createStatusBarItem('stopwatch.actionReset', StatusBarAlignment.Right, 102.001);
   let ticker;
 
   display.name = 'CodeLap Stopwatch';
@@ -15,7 +16,7 @@ function activateWithApi(vscode, context, stopwatch = new Stopwatch(), timers = 
   toggle.name = 'CodeLap Play/Pause';
   toggle.command = 'stopwatch.toggle';
   reset.name = 'CodeLap Reset';
-  reset.text = '$(debug-restart) Reset';
+  reset.text = '$(debug-restart)';
   reset.tooltip = 'Reset stopwatch to zero and stop';
   reset.command = 'stopwatch.reset';
   reset.accessibilityInformation = { label: 'Reset stopwatch', role: 'button' };
@@ -23,14 +24,16 @@ function activateWithApi(vscode, context, stopwatch = new Stopwatch(), timers = 
   function render() {
     const time = formatElapsed(stopwatch.elapsedMs);
     const action = stopwatch.running ? 'Pause' : stopwatch.elapsedMs ? 'Resume' : 'Play';
-    const text = `$(watch) ${time}`;
-    const actionText = `$(${stopwatch.running ? 'debug-pause' : 'play'}) ${action}`;
+    const text = `$(clock) ${time}`;
+    const actionText = `$(${stopwatch.running ? 'debug-pause' : 'play'})`;
     if (display.text !== text) {
       display.text = text;
       display.accessibilityInformation = { label: `Stopwatch, elapsed ${time}`, role: 'button' };
     }
     if (toggle.text !== actionText) {
       toggle.text = actionText;
+    }
+    if (toggle.tooltip !== `${action} stopwatch`) {
       toggle.tooltip = `${action} stopwatch`;
       toggle.accessibilityInformation = { label: `${action} stopwatch`, role: 'button' };
       display.tooltip = `Elapsed time. Click to ${action.toLowerCase()}; use Reset to clear.`;
