@@ -4,27 +4,36 @@ const { Stopwatch, formatElapsed } = require('./stopwatch');
 
 function activateWithApi(vscode, context, stopwatch = new Stopwatch(), timers = globalThis) {
   const { window, commands, StatusBarAlignment } = vscode;
-  const display = window.createStatusBarItem('stopwatch.timer', StatusBarAlignment.Right, 100);
-  const reset = window.createStatusBarItem('stopwatch.resetButton', StatusBarAlignment.Right, 99);
+  // Keep the display and two independent controls adjacent, in that order.
+  const display = window.createStatusBarItem('stopwatch.timer', StatusBarAlignment.Right, 102);
+  const toggle = window.createStatusBarItem('stopwatch.actionToggle', StatusBarAlignment.Right, 101);
+  const reset = window.createStatusBarItem('stopwatch.actionReset', StatusBarAlignment.Right, 100);
   let ticker;
 
-  display.name = 'Stopwatch';
+  display.name = 'CodeLap Stopwatch';
   display.command = 'stopwatch.toggle';
-  reset.name = 'Stopwatch Reset';
-  reset.text = '$(discard)';
+  toggle.name = 'CodeLap Play/Pause';
+  toggle.command = 'stopwatch.toggle';
+  reset.name = 'CodeLap Reset';
+  reset.text = '$(debug-restart) Reset';
   reset.tooltip = 'Reset stopwatch to zero and stop';
   reset.command = 'stopwatch.reset';
   reset.accessibilityInformation = { label: 'Reset stopwatch', role: 'button' };
 
   function render() {
     const time = formatElapsed(stopwatch.elapsedMs);
-    const action = stopwatch.running ? 'Pause' : stopwatch.elapsedMs ? 'Resume' : 'Start';
-    const text = `$(watch) ${time} $(${stopwatch.running ? 'debug-pause' : 'play'})`;
-    const label = `${action} stopwatch, elapsed ${time}`;
+    const action = stopwatch.running ? 'Pause' : stopwatch.elapsedMs ? 'Resume' : 'Play';
+    const text = `$(watch) ${time}`;
+    const actionText = `$(${stopwatch.running ? 'debug-pause' : 'play'}) ${action}`;
     if (display.text !== text) {
       display.text = text;
-      display.accessibilityInformation = { label, role: 'button' };
-      display.tooltip = `${action} stopwatch`;
+      display.accessibilityInformation = { label: `Stopwatch, elapsed ${time}`, role: 'button' };
+    }
+    if (toggle.text !== actionText) {
+      toggle.text = actionText;
+      toggle.tooltip = `${action} stopwatch`;
+      toggle.accessibilityInformation = { label: `${action} stopwatch`, role: 'button' };
+      display.tooltip = `Elapsed time. Click to ${action.toLowerCase()}; use Reset to clear.`;
     }
   }
 
@@ -50,7 +59,7 @@ function activateWithApi(vscode, context, stopwatch = new Stopwatch(), timers = 
   });
 
   context.subscriptions.push(
-    display, reset,
+    display, toggle, reset,
     bind('stopwatch.toggle', stopwatch.toggle),
     bind('stopwatch.start', stopwatch.start),
     bind('stopwatch.pause', stopwatch.pause),
@@ -60,6 +69,7 @@ function activateWithApi(vscode, context, stopwatch = new Stopwatch(), timers = 
 
   render();
   display.show();
+  toggle.show();
   reset.show();
 }
 
