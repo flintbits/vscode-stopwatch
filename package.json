@@ -1,0 +1,28 @@
+{
+  "name": "vscode-stopwatch",
+  "displayName": "Stopwatch",
+  "description": "A small, offline stopwatch in the VS Code status bar.",
+  "version": "0.1.0",
+  "publisher": "flintbits",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./src/extension.js",
+  "extensionKind": ["ui"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/flintbits/vscode-stopwatch.git"
+  },
+  "contributes": {
+    "commands": [
+      { "command": "stopwatch.toggle", "title": "Stopwatch: Start / Pause" },
+      { "command": "stopwatch.start", "title": "Stopwatch: Start / Resume" },
+      { "command": "stopwatch.pause", "title": "Stopwatch: Pause" },
+      { "command": "stopwatch.reset", "title": "Stopwatch: Reset" }
+    ]
+  },
+  "scripts": {
+    "test": "node --test",
+    "package": "npx --yes @vscode/vsce package --no-dependencies"
+  }
+}
