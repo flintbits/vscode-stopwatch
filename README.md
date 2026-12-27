@@ -1,32 +1,41 @@
-# Stopwatch for VS Code
+# CodeLap Stopwatch
 
-A small, offline stopwatch for coding sessions, interview prep, and timed exercises. No accounts, telemetry, network requests, or runtime dependencies.
+A lightweight stopwatch for coding sessions, interview practice, and timed exercises, right in your VS Code status bar.
 
 ## Usage
 
-Find the stopwatch on the right side of the status bar:
+Look for the elapsed time, **Play / Pause / Resume**, and **Reset** controls at the bottom-right of VS Code. Clicking the elapsed time also toggles play/pause.
 
-- Click the elapsed time / play icon to start or resume.
-- Click it again to pause. Paused time does not count.
-- Click the adjacent reset icon to stop and return to `00:00:00`.
+- Play starts counting; Pause freezes the current time; Resume continues counting.
+- Reset stops the timer and returns to `00:00:00`.
+- If a control is hidden, right-click the status bar and enable it.
 
-The Command Palette also provides **Stopwatch: Start / Resume**, **Stopwatch: Pause**, **Stopwatch: Start / Pause**, and **Stopwatch: Reset**.
+The Command Palette offers Stopwatch: Start / Resume, Stopwatch: Pause, Stopwatch: Start / Pause, and Stopwatch: Reset.
 
-Time is session-local to each VS Code window; closing or reloading the window resets it.
+Completely offline: no accounts, telemetry, network requests, or runtime dependencies. Time is session-local to each VS Code window. Closing or reloading the window resets it.
 
-## Run locally
+## Install
 
-Requires desktop VS Code 1.85 or newer. Clone the repository, open its folder in VS Code, and press **F5** to launch an Extension Development Host. No npm install is needed to develop or test the runtime.
+Search for **CodeLap Stopwatch** in the VS Code Extensions view, or install by ID:
+
+```sh
+code --install-extension flintbits.vscode-stopwatch
+```
+
+Requires desktop VS Code 1.85 or newer.
+
+## Develop locally
+
+Clone this repository, open the folder in VS Code, and press **F5** to launch an Extension Development Host.
 
 ```sh
 npm test
 npm run package
 ```
 
-Packaging downloads the official VS Code extension packager if necessary. In VS Code, open Extensions → … → **Install from VSIX…** and choose `vscode-stopwatch-0.1.0.vsix`. Or run:
+Tests use a fake monotonic clock and a mocked VS Code API. The timer uses elapsed clock time, not interval ticks. Packaging downloads the official VS Code extension packager if necessary.
 
-```sh
-code --install-extension vscode-stopwatch-0.1.0.vsix
-```
+## Release notes
 
-Tests use a fake monotonic clock and exercise the status-bar commands with a mocked VS Code API. The extension measures elapsed time using a monotonic clock rather than counting interval ticks; the interval updates the display only while running.
+- 0.1.1: Separate, labeled play/pause and reset controls; CodeLap branding.
+- 0.1.0: Initial stopwatch, play/pause and reset commands.

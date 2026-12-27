@@ -1,28 +1,56 @@
 {
   "name": "vscode-stopwatch",
-  "displayName": "Stopwatch",
+  "displayName": "CodeLap Stopwatch",
   "description": "A small, offline stopwatch in the VS Code status bar.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "flintbits",
-  "engines": { "vscode": "^1.85.0" },
-  "categories": ["Other"],
-  "activationEvents": ["onStartupFinished"],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
   "main": "./src/extension.js",
-  "extensionKind": ["ui"],
+  "extensionKind": [
+    "ui"
+  ],
   "repository": {
     "type": "git",
     "url": "https://github.com/flintbits/vscode-stopwatch.git"
   },
   "contributes": {
     "commands": [
-      { "command": "stopwatch.toggle", "title": "Stopwatch: Start / Pause" },
-      { "command": "stopwatch.start", "title": "Stopwatch: Start / Resume" },
-      { "command": "stopwatch.pause", "title": "Stopwatch: Pause" },
-      { "command": "stopwatch.reset", "title": "Stopwatch: Reset" }
+      {
+        "command": "stopwatch.toggle",
+        "title": "Stopwatch: Start / Pause"
+      },
+      {
+        "command": "stopwatch.start",
+        "title": "Stopwatch: Start / Resume"
+      },
+      {
+        "command": "stopwatch.pause",
+        "title": "Stopwatch: Pause"
+      },
+      {
+        "command": "stopwatch.reset",
+        "title": "Stopwatch: Reset"
+      }
     ]
   },
   "scripts": {
     "test": "node --test",
     "package": "npx --yes @vscode/vsce package --no-dependencies"
-  }
+  },
+  "icon": "icon.png",
+  "keywords": [
+    "stopwatch",
+    "timer",
+    "productivity",
+    "coding",
+    "interview"
+  ]
 }
