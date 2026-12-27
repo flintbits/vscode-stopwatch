@@ -56,8 +56,8 @@ test('VS Code command wiring refreshes the status bar and cleans up its single t
   let next = 0;
   const vscode = {
     StatusBarAlignment: { Right: 2 },
-    window: { createStatusBarItem(id) {
-      const item = { id, show() { this.visible = true; }, dispose() { this.disposed = true; } };
+    window: { createStatusBarItem(id, alignment, priority) {
+      const item = { id, alignment, priority, show() { this.visible = true; }, dispose() { this.disposed = true; } };
       items.push(item);
       return item;
     } },
@@ -75,29 +75,37 @@ test('VS Code command wiring refreshes the status bar and cleans up its single t
   activateWithApi(vscode, context, new Stopwatch(() => now), timers);
   const [display, toggle, reset] = items;
   assert.ok(display.visible && toggle.visible && reset.visible);
-  assert.equal(reset.text, "$(debug-restart) Reset");
+  assert.equal(reset.text, "$(debug-restart)");
+  assert.ok(items.every(item => item.alignment === 2));
+  assert.ok(display.priority > toggle.priority && toggle.priority > reset.priority);
+  assert.ok(display.priority - reset.priority < 0.01);
+  assert.match(display.text, /^\$\(clock\) /);
   assert.equal(toggle.command, "stopwatch.toggle");
   assert.match(display.text, /00:00:00/);
-  assert.match(toggle.text, /play.*Play/);
+  assert.equal(toggle.text, "$(play)");
+  assert.equal(toggle.tooltip, "Play stopwatch");
   registry.get(display.command)();
   registry.get('stopwatch.start')();
   assert.equal(intervals.size, 1);
   now = 5123;
   tick();
   assert.match(display.text, /00:00:05/);
-  assert.match(toggle.text, /debug-pause.*Pause/);
+  assert.equal(toggle.text, "$(debug-pause)");
+  assert.equal(toggle.tooltip, "Pause stopwatch");
   registry.get('stopwatch.pause')();
   assert.equal(intervals.size, 0);
   now = 9000;
   assert.match(display.text, /00:00:05/);
-  assert.match(toggle.text, /play.*Resume/);
+  assert.equal(toggle.text, "$(play)");
+  assert.equal(toggle.tooltip, "Resume stopwatch");
   registry.get(toggle.command)();
   now = 10200;
   tick();
   assert.match(display.text, /00:00:06/);
   registry.get(reset.command)();
   assert.match(display.text, /00:00:00/);
-  assert.match(toggle.text, /play.*Play/);
+  assert.equal(toggle.text, "$(play)");
+  assert.equal(toggle.tooltip, "Play stopwatch");
   assert.equal(intervals.size, 0);
   registry.get('stopwatch.start')();
   for (const disposable of context.subscriptions) disposable.dispose();
